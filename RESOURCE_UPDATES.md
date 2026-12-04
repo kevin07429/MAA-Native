@@ -1,10 +1,12 @@
-# MAA Native v6.23.3-native.62
+# MAA Native v6.23.3-native.63
 
-自动同步官方 dev-v2 `53852593c6b1931cb5fae3abf5c9c5a804da05ff`，保留手机适配、快速截图、后台控制与暂停/恢复。
+自动同步官方 dev-v2 `6dfe09458f37b68e18177031fb347af477f18f6f`，保留手机适配、快速截图、后台控制与暂停/恢复。
 
 ## 本次官方提交
 
-53852593c6 chore: Auto update by pre-commit hooks https://github.com/MaaAssistantArknights/MaaAssistantArknights/actions/runs/47202639577 [skip changelog]
+6dfe09458f fix: 无法识别 999+ 招聘许可数量
+f2184d1e19 feat: 库存保持支持“活动结束前48h吃当周理智药”
+22a283e12f fix: 修正 DailyReport 的关卡代号识别
 
 完整包用于新安装；程序更新包由内置更新器使用，保留配置、数据、资源和壁纸。资源继续同步官方 MaaResource。
 
