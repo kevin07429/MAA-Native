@@ -207,6 +207,11 @@ public class AsstProxy
         AsstSetConnectionExtras("ModAVD", extras);
     }
 
+    private static void AsstSetConnectionExtrasArps(string extras)
+    {
+        AsstSetConnectionExtras("ARPS", extras);
+    }
+
     private static unsafe AsstTaskId AsstAppendTask(AsstHandle handle, string type, string taskParams)
     {
         fixed (byte* ptr1 = EncodeNullTerminatedUtf8(type),
@@ -1261,6 +1266,16 @@ public class AsstProxy
                             }
 
                             break;
+
+                        case ConnectConfig.ARPS:
+                            if (method != "ARPS")
+                            {
+                                Instances.TaskQueueViewModel.AddLog(LocalizationHelper.GetString("Connection.ARPS.NotEnabledMessage"), UiLogColor.Error);
+                                Instances.CopilotViewModel.AddLog(LocalizationHelper.GetString("Connection.ARPS.NotEnabledMessage"), UiLogColor.Error, showTime: false);
+                                needToStop = true;
+                            }
+
+                            break;
                     }
 
                     fastestScreencapStringBuilder.Insert(0, LocalizationHelper.GetStringFormat("Asst.Connection.FastestWayToScreencap", costString, method));
@@ -1387,7 +1402,7 @@ public class AsstProxy
                 default:
                     {
                         // 高配电脑未开截图增强时耗时也常在 100ms 以上，此档不告警，仅提示可优化
-                        if (avgInt >= 100 && SettingsViewModel.ConnectSettings.ScreencapMethod is not ("MumuExtras" or "LDExtras" or "ModAvdExtras"))
+                        if (avgInt >= 100 && SettingsViewModel.ConnectSettings.ScreencapMethod is not ("MumuExtras" or "LDExtras" or "ModAvdExtras" or "ARPS"))
                         {
                             AddLog(LocalizationHelper.GetStringFormat("Asst.Connection.FastestWayToScreencap.InfoTip", avgInt), UiLogColor.Info);
                         }
@@ -3562,6 +3577,19 @@ public class AsstProxy
         else if (SettingsViewModel.ConnectSettings.ExtraConfig is ModAvdExtra modAvd)
         {
             AsstSetConnectionExtrasModAvd(modAvd.Config);
+        }
+        else if (SettingsViewModel.ConnectSettings.ExtraConfig is ArpsExtra arps)
+        {
+            if (SettingsViewModel.ConnectSettings.TouchMode == TouchMode.MaaFwAdb)
+            {
+                var arpsError = LocalizationHelper.GetString("Connection.ARPS.NotEnabledMessage");
+                Instances.TaskQueueViewModel.AddLog(arpsError, UiLogColor.Error);
+                Instances.CopilotViewModel.AddLog(arpsError, UiLogColor.Error, showTime: false);
+                error = arpsError;
+                return false;
+            }
+
+            AsstSetConnectionExtrasArps(arps.Config);
         }
 
         switch (SettingsViewModel.ConnectSettings.ConnectConfig)
