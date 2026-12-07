@@ -1,10 +1,10 @@
-# MAA Native v6.23.3-native.64
+# MAA Native v6.23.3-native.65
 
-自动同步官方 dev-v2 `4249e9cc5c05d79d9481c30090cf3c2aeae9134f`，保留手机适配、快速截图、后台控制与暂停/恢复。
+自动同步官方 dev-v2 `21e890d92e373e321fd3785b3c49d8f38fd169a4`，保留手机适配、快速截图、后台控制与暂停/恢复。
 
 ## 本次官方提交
 
-4249e9cc5c feat: 新增面向实体机的 ARPS （实验性）截图后端 (#17138)
+21e890d92e ci: bump softprops/action-gh-release from 3.0.4 to 3.0.5 in /.github/workflows in the github-actions group (#19538)
 
 完整包用于新安装；程序更新包由内置更新器使用，保留配置、数据、资源和壁纸。资源继续同步官方 MaaResource。
 

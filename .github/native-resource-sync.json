@@ -1,6 +1,6 @@
 {
   "merge_mode": "resource_patch_with_program_commits_excluded",
-  "upstream_commit": "4249e9cc5c05d79d9481c30090cf3c2aeae9134f",
+  "upstream_commit": "21e890d92e373e321fd3785b3c49d8f38fd169a4",
   "previous_upstream_commit": "626a174b46f8eeea2b5fecc9e12706632f07d001",
   "updated_utc": "2026-11-01T17:58:49+00:00",
   "resource_version": {
