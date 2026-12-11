@@ -19,7 +19,7 @@ if(WITH_MAC_SCK)
 endif()
 
 add_library(MaaCore SHARED ${maa_src})
-set(NATIVE_APP_VERSION "v6.23.3-native.69" CACHE STRING "Native fork release version")
+set(NATIVE_APP_VERSION "v6.23.3-native.70" CACHE STRING "Native fork release version")
 set_property(SOURCE AsstCaller.cpp APPEND PROPERTY COMPILE_DEFINITIONS "NATIVE_APP_VERSION=\"${NATIVE_APP_VERSION}\"")
 
 if(WITH_EMULATOR_EXTRAS)
@@ -60,7 +60,7 @@ if(WIN32)
     target_link_libraries(MaaCore ws2_32 dxgi)
 endif()
 
-if(WIN32 OR APPLE)
+if(WIN32 OR APPLE OR LINUX)
     # ORT 的 WebGPU EP 在 deviceId > 0 时要求调用方自带 Dawn 的 instance/device，MaaDeps 里带了 Dawn；
     # 缺失时只是不能选 WebGPU 后端，不影响其它后端
     find_package(Dawn CONFIG QUIET)
