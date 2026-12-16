@@ -1,6 +1,6 @@
 {
   "merge_mode": "resource_patch_with_program_commits_excluded",
-  "upstream_commit": "98ab62be141ccaf25495f1ad6c50c9056af6542e",
+  "upstream_commit": "035d3d5207689ac8e5e7fb0f7303376138c70a67",
   "previous_upstream_commit": "626a174b46f8eeea2b5fecc9e12706632f07d001",
   "updated_utc": "2026-11-01T17:58:49+00:00",
   "resource_version": {
@@ -9,10 +9,10 @@
       "time": 1797364800
     },
     "gacha": {
-      "pool": "惊奇幻想夜",
-      "time": 1796166000
+      "pool": "现实之上六百米",
+      "time": 1797408000
     },
-    "last_updated": "2026-12-15 20:06:57.000"
+    "last_updated": "2026-12-16 08:09:14.000"
   },
   "resource_files": [
     "resource/global/YoStarEN/resource/tasks/RA/Reclamation3.json",
