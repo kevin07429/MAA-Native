@@ -80,6 +80,7 @@ def merge_upstream(head, target):
             "git", "diff", "--name-only", "--diff-filter=U"
         ).splitlines()
         resolvable = {
+            "src/MaaWpfGui/MaaWpfGui.csproj",
             "src/MaaCore/Task/BattleHelper.cpp",
             "src/MaaWpfGui/Models/ResourceUpdater.cs",
             "src/MaaWpfGui/ViewModels/Dialogs/VersionUpdateDialogViewModel.cs",
@@ -100,7 +101,7 @@ def merge_upstream(head, target):
                         r"^(?:<{7}|={7}|>{7}|\|{7})(?:\s|$)", text, re.MULTILINE
                     ):
                         raise RuntimeError("Unresolved conflict markers in " + name)
-                    if name.endswith(".xaml"):
+                    if name.endswith((".xaml", ".csproj")):
                         try:
                             ET.fromstring(text)
                         except ET.ParseError as error:

@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+<<<<<<< HEAD
+    <EmbeddedResource Include="..\..\tools\wireless-native\maa-native-cap.jar" LogicalName="NativeCapture.MaaNativeCap.jar" />
+    <EmbeddedResource Include="..\..\resource\roguelike\BlackFlow\strategy.json" LogicalName="NativeCapture.BlackFlowStrategy.json" />
+    <EmbeddedResource Include="..\..\resource\stronghold_protocol\regulation\*.json" Exclude="..\..\resource\stronghold_protocol\regulation\*_custom.json" LogicalName="NativeCapture.StrongholdRegulation.%(Filename)%(Extension)" />
+=======
+    <EmbeddedResource Include="Services\ExternalNotification\SmtpEmailLogo.png" />
+    <EmbeddedResource Include="Services\ExternalNotification\SmtpEmailTemplate.html" />
+>>>>>>> upstream/dev-v2
+  </ItemGroup>
+</Project>

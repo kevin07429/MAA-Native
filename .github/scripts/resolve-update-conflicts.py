@@ -13,11 +13,13 @@ CONFLICT_MARKER = r"^(?:<{7}|={7}|>{7}|\|{7})(?:\s|$)"
 def validate(path, text):
     if re.search(CONFLICT_MARKER, text, re.MULTILINE):
         raise RuntimeError(f"Unresolved conflict markers in {path}")
-    if path.suffix == ".xaml":
+    if path.suffix in (".xaml", ".csproj"):
         try:
             ET.fromstring(text)
         except ET.ParseError as error:
-            raise RuntimeError(f"Invalid resolved XAML in {path}: {error}") from error
+            raise RuntimeError(
+                f"Invalid resolved {'XAML' if path.suffix == '.xaml' else 'project XML'} in {path}: {error}"
+            ) from error
 
 
 def native_guide(native, upstream):
@@ -29,6 +31,47 @@ def native_guide(native, upstream):
             "Unrecognized guide conflict outside the native introduction"
         )
     return native
+
+
+def project_resources(native, upstream):
+    # Only combine the known independent additions, never arbitrary project changes.
+    expected_native = [
+        {
+            "Include": r"..\..\tools\wireless-native\maa-native-cap.jar",
+            "LogicalName": "NativeCapture.MaaNativeCap.jar",
+        },
+        {
+            "Include": r"..\..\resource\roguelike\BlackFlow\strategy.json",
+            "LogicalName": "NativeCapture.BlackFlowStrategy.json",
+        },
+        {
+            "Include": r"..\..\resource\stronghold_protocol\regulation\*.json",
+            "Exclude": r"..\..\resource\stronghold_protocol\regulation\*_custom.json",
+            "LogicalName": "NativeCapture.StrongholdRegulation.%(Filename)%(Extension)",
+        },
+    ]
+    expected_upstream = [
+        {"Include": r"Services\ExternalNotification\SmtpEmailLogo.png"},
+        {"Include": r"Services\ExternalNotification\SmtpEmailTemplate.html"},
+    ]
+    for side, expected in ((native, expected_native), (upstream, expected_upstream)):
+        try:
+            root = ET.fromstring("<ItemGroup>" + side + "</ItemGroup>")
+        except ET.ParseError as error:
+            raise RuntimeError("Unrecognized project resource conflict") from error
+        if (
+            (root.text or "").strip()
+            or [item.attrib for item in root] != expected
+            or any(
+                item.tag != "EmbeddedResource"
+                or len(item)
+                or (item.text or "").strip()
+                or (item.tail or "").strip()
+                for item in root
+            )
+        ):
+            raise RuntimeError("Unrecognized project resource conflict")
+    return native + upstream
 
 
 def resolve(relative, chooser):
@@ -93,6 +136,8 @@ def resolve_battle_helper():
 
 def main():
     resolve_battle_helper()
+    if (ROOT / "MaaWpfGui.csproj").exists():
+        resolve(Path("MaaWpfGui.csproj"), project_resources)
 
     for path in (ROOT / "Res/Localizations").glob("*.xaml"):
         resolve(path.relative_to(ROOT), lambda native, upstream: upstream + native)

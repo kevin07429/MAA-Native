@@ -177,6 +177,97 @@ class AutoUpdateTests(unittest.TestCase):
                 self.prepare()
         self.assertFalse(Path("build-native/merge-conflict.json").exists())
 
+    def test_project_resources_preserve_both_additions(self):
+        self.seed()
+        project = Path("src/MaaWpfGui/MaaWpfGui.csproj")
+        fixture = (FIXTURES / "project-resources.csproj.conflict").read_text(
+            encoding="utf-8"
+        )
+        project.write_text(fixture, encoding="utf-8")
+        resolver.main()
+        resources = ET.fromstring(project.read_text()).findall(
+            "./ItemGroup/EmbeddedResource"
+        )
+        self.assertEqual(len(resources), 5)
+        self.assertEqual(len({item.attrib["Include"] for item in resources}), 5)
+        self.assertEqual(sum("LogicalName" in item.attrib for item in resources), 3)
+        self.assertIn("SmtpEmailTemplate.html", project.read_text())
+        self.assertIn("*_custom.json", project.read_text())
+        resolved = project.read_bytes()
+        resolver.main()
+        self.assertEqual(project.read_bytes(), resolved)
+
+    def test_unknown_project_conflict_stays_blocked(self):
+        self.seed()
+        project = Path("src/MaaWpfGui/MaaWpfGui.csproj")
+        fixture = (FIXTURES / "project-resources.csproj.conflict").read_text(
+            encoding="utf-8"
+        )
+        for replacement in [
+            "<PropertyGroup><TargetFramework>net11.0</TargetFramework></PropertyGroup>",
+            '<EmbeddedResource Include="Unknown.html" />',
+            '<EmbeddedResource Include="Services\\ExternalNotification\\SmtpEmailTemplate.html" Condition="false" />',
+            "<EmbeddedResource",
+        ]:
+            with self.subTest(replacement=replacement):
+                original = re.sub(
+                    r"(?ms)^=======\n.*?^>>>>>>>",
+                    lambda match: "=======\n" + replacement + "\n>>>>>>>",
+                    fixture,
+                )
+                project.write_text(original, encoding="utf-8")
+                with self.assertRaises(RuntimeError):
+                    resolver.main()
+                self.assertEqual(project.read_text(), original)
+
+    def test_project_resource_conflict_merges_and_stages(self):
+        self.seed()
+        fixture = (FIXTURES / "project-resources.csproj.conflict").read_text(
+            encoding="utf-8"
+        )
+        native, upstream = re.search(
+            r"(?ms)^<<<<<<<[^\n]*\n(.*?)^=======\n(.*?)^>>>>>>>", fixture
+        ).groups()
+        project = Path("src/MaaWpfGui/MaaWpfGui.csproj")
+        project.write_text(
+            "<Project><ItemGroup>\n</ItemGroup></Project>\n", encoding="utf-8"
+        )
+        self.git("add", ".")
+        self.git("commit", "-m", "shared project")
+        self.git("branch", "-f", "upstream/dev-v2")
+        project.write_text(
+            "<Project><ItemGroup>\n" + native + "</ItemGroup></Project>\n",
+            encoding="utf-8",
+        )
+        self.git("commit", "-am", "native embedded resources")
+        head = self.git("rev-parse", "HEAD")
+        self.git("checkout", "upstream/dev-v2")
+        project.write_text(
+            "<Project><ItemGroup>\n" + upstream + "</ItemGroup></Project>\n",
+            encoding="utf-8",
+        )
+        self.git("commit", "-am", "upstream email resources")
+        target = self.git("rev-parse", "HEAD")
+        self.git("checkout", "native")
+        destination = Path(".github/scripts/resolve-update-conflicts.py")
+        destination.parent.mkdir(parents=True)
+        destination.write_text(
+            SCRIPT.with_name("resolve-update-conflicts.py").read_text(encoding="utf-8"),
+            encoding="utf-8",
+        )
+        auto.merge_upstream(head, target)
+        self.assertEqual(
+            len(
+                ET.fromstring(project.read_text()).findall(
+                    "./ItemGroup/EmbeddedResource"
+                )
+            ),
+            5,
+        )
+        self.assertEqual(self.git("diff", "--name-only", "--diff-filter=U"), "")
+        self.assertEqual(self.git("status", "--porcelain", "--untracked-files=no"), "")
+        self.assertFalse(Path("build-native/merge-conflict.json").exists())
+
     def test_known_conflict_resolver_applies_selected_side(self):
         root = Path(self.temp.name) / "src/MaaWpfGui"
         target = root / "ViewModels/Dialogs/VersionUpdateDialogViewModel.cs"
