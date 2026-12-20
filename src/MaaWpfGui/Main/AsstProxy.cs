@@ -603,7 +603,7 @@ public class AsstProxy
             }
             catch (Exception ex)
             {
-                _logger.Error("Failed to move tasks.json: {ExMessage}", ex.Message);
+                _logger.Error(ex, "Failed to move tasks.json");
             }
         }
     }
@@ -980,7 +980,7 @@ public class AsstProxy
                 }
                 catch (Exception ex)
                 {
-                    _logger.Error("Failed to parse SubTaskMsg: {ExMessage}\nSubTaskMsg:{SubTaskMsg}", ex.Message, details);
+                    _logger.Error(ex, "Failed to parse SubTaskMsg: {SubTaskMsg}", details);
                 }
                 break;
 
@@ -1632,7 +1632,7 @@ public class AsstProxy
                     {
                         // 与手动停止入口共享发射权（copilot 日志走下方 AddLog，不进任务日志）
                         _ = Instances.TaskQueueViewModel.RunStopScriptOnceAsync(showLog: false);
-                        if (!string.IsNullOrWhiteSpace(SettingsViewModel.GameSettings.EndsWithScript))
+                        if (SettingsViewModel.GameSettings.CanRunScript(GameSettingsUserControlModel.EndWithScriptKey))
                         {
                             Instances.CopilotViewModel.AddLog(LocalizationHelper.GetString(GameSettingsUserControlModel.EndWithScriptKey));
                         }
@@ -3299,8 +3299,9 @@ public class AsstProxy
             client.Close();
             return false;
         }
-        catch
+        catch (Exception ex)
         {
+            _logger.Debug(ex, "ADB TCP probe failed for {Address}", address);
             return false;
         }
     }

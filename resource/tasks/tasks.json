@@ -277,6 +277,10 @@
         ],
         "specialParams": [0, 0, 160, 180, 30, 255]
     },
+    "11-18@ClickStageName": {
+        "doc": "点击关卡号右下角，避开左上角的 ｢塔楼骑士之书｣",
+        "rectMove": [72, 27, 1, 1]
+    },
     "StageNavigationSlowlySwipeLeft": {
         "baseTask": "ChapterSlowlySwipeToTheLeft",
         "next": ["FullStageNavigation"],
@@ -3620,7 +3624,7 @@
     "InfrastBottomLeftTab": {
         "algorithm": "JustReturn",
         "action": "ClickRect",
-        "specificRect": [0, 719, 1, 1],
+        "specificRect": [24, 700, 1, 1],
         "preDelay": 1000,
         "postDelay": 2000
     },
@@ -4537,6 +4541,7 @@
     },
     "SkipThePreBattlePlot": {
         "action": "ClickSelf",
+        "templThreshold": 0.75,
         "roi": [1096, 0, 182, 131],
         "next": ["SkipThePreBattlePlotConfirm", "SkipThePreBattlePlot"],
         "maskRange": [100, 255]
