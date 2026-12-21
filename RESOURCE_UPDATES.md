@@ -1,10 +1,10 @@
-# MAA Native v6.23.5-native.86
+# MAA Native v6.23.5-native.87
 
-自动同步官方 dev-v2 `b07ba33e7b22541a75e89f52615cf52a2b802463`，保留手机适配、快速截图、后台控制与暂停/恢复。
+自动同步官方 dev-v2 `1876c0ef608ac04bdef68818ab96fd89db275a3e`，保留手机适配、快速截图、后台控制与暂停/恢复。
 
 ## 本次官方提交
 
-本仓库程序更新。
+1876c0ef60 feat: Update Submodules MaaMacGui, maa-cli https://github.com/MaaAssistantArknights/MaaAssistantArknights/actions/runs/50684752557 [skip changelog]
 
 完整包用于新安装；程序更新包由内置更新器使用，保留配置、数据、资源和壁纸。资源继续同步官方 MaaResource。
 
