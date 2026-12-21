@@ -1491,7 +1491,9 @@ public class AsstProxy
 
                     // details.details.error 为 Core 侧 TaskExceptionKind 名，普通识别错误无此字段
                     var exceptionKind = details["details"]?["error"]?.ToString();
-                    var localizedTaskChain = LocalizationHelper.GetString(TaskChainLocalizationKey(taskChain));
+                    var task = FindQueueTask(taskId);
+                    var taskName = task?.NameOrTaskType ?? LocalizationHelper.GetString(TaskChainLocalizationKey(taskChain));
+                    taskName += GetMultiChainTaskNameSuffix(task, taskChain, taskId);
                     if (exceptionKind == "GpuDeviceRemoved")
                     {
                         Bootstrapper.MarkRequiresRestart();
@@ -1499,9 +1501,9 @@ public class AsstProxy
 
                     var log = exceptionKind switch
                     {
-                        "OutOfMemory" => LocalizationHelper.GetStringFormat("Asst.TaskQueue.OutOfMemory", localizedTaskChain),
-                        "GpuDeviceRemoved" => LocalizationHelper.GetStringFormat("Asst.TaskQueue.GpuDeviceRemoved", localizedTaskChain),
-                        _ => LocalizationHelper.GetString("Asst.TaskQueue.TaskError") + localizedTaskChain,
+                        "OutOfMemory" => LocalizationHelper.GetStringFormat("Asst.TaskQueue.OutOfMemory", taskName),
+                        "GpuDeviceRemoved" => LocalizationHelper.GetStringFormat("Asst.TaskQueue.GpuDeviceRemoved", taskName),
+                        _ => LocalizationHelper.GetString("Asst.TaskQueue.TaskError") + taskName,
                     };
                     void DisplayErrorLog() => Instances.TaskQueueViewModel.DisplayLog(log, UiLogColor.Error,
                         updateCardImage: true, fetchLatestImage: true, useCardImageAsToolTip: true);
@@ -1525,10 +1527,7 @@ public class AsstProxy
             case AsstMsg.TaskChainStart:
                 {
                     _taskChainStartTimes[taskId] = Stopwatch.GetTimestamp();
-                    var taskIndex = Instances.TaskQueueViewModel.TaskItemViewModels.FirstOrDefault(i => i.TaskIds.Contains(taskId))?.Index ?? -1;
-                    var task = taskIndex >= 0 && taskIndex < ConfigFactory.CurrentConfig.TaskQueue.Count
-                        ? ConfigFactory.CurrentConfig.TaskQueue[taskIndex]
-                        : null;
+                    var task = FindQueueTask(taskId);
                     var taskName = task?.NameOrTaskType ?? $"({LocalizationHelper.GetString(TaskChainLocalizationKey(taskChain))})";
                     taskName += GetMultiChainTaskNameSuffix(task, taskChain, taskId);
                     Instances.TaskQueueViewModel.AddLogSection(LocalizationHelper.GetString("Asst.TaskQueue.StartTask") + taskName, decoratePlainText: false);
@@ -1551,10 +1550,7 @@ public class AsstProxy
                         : string.Empty;
                     UpdateTaskStatus(taskId, TaskStatus.Completed);
 
-                    var taskIndex = Instances.TaskQueueViewModel.TaskItemViewModels.FirstOrDefault(i => i.TaskIds.Contains(taskId))?.Index ?? -1;
-                    var task = taskIndex >= 0 && taskIndex < ConfigFactory.CurrentConfig.TaskQueue.Count
-                        ? ConfigFactory.CurrentConfig.TaskQueue[taskIndex]
-                        : null;
+                    var task = FindQueueTask(taskId);
                     switch (taskChain)
                     {
                         case "Infrast":
@@ -1773,6 +1769,19 @@ public class AsstProxy
             default:
                 throw new ArgumentOutOfRangeException(nameof(msg), msg, null);
         }
+    }
+
+    private static BaseTask? FindQueueTask(AsstTaskId taskId)
+    {
+        if (taskId <= 0)
+        {
+            return null;
+        }
+
+        var index = Instances.TaskQueueViewModel.TaskItemViewModels.FirstOrDefault(i => i.TaskIds.Contains(taskId))?.Index ?? -1;
+        return index >= 0 && index < ConfigFactory.CurrentConfig.TaskQueue.Count
+            ? ConfigFactory.CurrentConfig.TaskQueue[index]
+            : null;
     }
 
     /// <summary>

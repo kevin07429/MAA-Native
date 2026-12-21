@@ -1,10 +1,11 @@
-# MAA Native v6.23.5-native.87
+# MAA Native v6.23.5-native.88
 
-自动同步官方 dev-v2 `1876c0ef608ac04bdef68818ab96fd89db275a3e`，保留手机适配、快速截图、后台控制与暂停/恢复。
+自动同步官方 dev-v2 `6b6be722bf3b3c9d36b00a7b0531391648983e90`，保留手机适配、快速截图、后台控制与暂停/恢复。
 
 ## 本次官方提交
 
-1876c0ef60 feat: Update Submodules MaaMacGui, maa-cli https://github.com/MaaAssistantArknights/MaaAssistantArknights/actions/runs/50684752557 [skip changelog]
+6b6be722bf fix(wpf): 任务出错时显示队列中的自定义任务名 (#19715)
+1649e11cd5 fix: 修复部分邮箱客户端深色模式下通知邮件外围白边 (#19710)
 
 完整包用于新安装；程序更新包由内置更新器使用，保留配置、数据、资源和壁纸。资源继续同步官方 MaaResource。
 
