@@ -1,12 +1,10 @@
-# MAA Native v6.23.5-native.89
+# MAA Native v6.23.5-native.90
 
-自动同步官方 dev-v2 `f1373e6185a852c9738b57872cddc0a1cc25890e`，保留手机适配、快速截图、后台控制与暂停/恢复。
+自动同步官方 dev-v2 `60943a7e59f1eec6c68e9a9221eed41e018cdfd1`，保留手机适配、快速截图、后台控制与暂停/恢复。
 
 ## 本次官方提交
 
-f1373e6185 fix: 修复干员与仓库并发滑动识别时的 TaskData 与回调竞态 (#19731)
-cc14f7eaff fix: 牛杂任务运行中保持说明区域可滚动 (#19723)
-005c05a1ec fix: 扩展控制中枢模板掩码至完整版本号并调整识别阈值与 ROI (#19725)
+60943a7e59 feat: Update Submodules MaaMacGui, maa-cli https://github.com/MaaAssistantArknights/MaaAssistantArknights/actions/runs/50907778654 [skip changelog]
 
 完整包用于新安装；程序更新包由内置更新器使用，保留配置、数据、资源和壁纸。资源继续同步官方 MaaResource。
 
