@@ -194,6 +194,13 @@ public class ConfigConverter
                 fightTask.HideUnavailableStage = ConfigurationHelper.GetValue(ConfigurationKeys.HideUnavailableStage, true);
                 fightTask.IsStageManually = ConfigurationHelper.GetValue(ConfigurationKeys.CustomStageCode, false);
                 fightTask.UseOptionalStage = ConfigurationHelper.GetValue(ConfigurationKeys.UseAlternateStage, false);
+                if (!fightTask.IsStageManually)
+                {
+                    for (int i = 0; i < fightTask.StagePlan.Count; i++)
+                    {
+                        fightTask.StagePlan[i] = ResourceStageMigrationConverter.MigrateLegacyResourceStage(fightTask.StagePlan[i]);
+                    }
+                }
                 ConfigurationHelper.DeleteValue(ConfigurationKeys.IsDrGrandet);
                 ConfigurationHelper.DeleteValue(ConfigurationKeys.AllowUseStoneSave);
                 ConfigurationHelper.DeleteValue(ConfigurationKeys.HideSeries);
@@ -210,8 +217,8 @@ public class ConfigConverter
                     fightTask.Series = 0;
                 }
 
-                stage1 = ConfigurationHelper.GetValue(ConfigurationKeys.RemainingSanityStage, string.Empty);
-                fightTask2.StagePlan = [stage1];
+                stage1 = ConfigurationHelper.GetValue(ConfigurationKeys.RemainingSanityStage, string.Empty) ?? string.Empty;
+                fightTask2.StagePlan = [ResourceStageMigrationConverter.MigrateLegacyResourceStage(stage1)];
                 ConfigurationHelper.DeleteValue(ConfigurationKeys.RemainingSanityStage);
 
                 infrastTask.Mode = ConfigurationHelper.GetValue(ConfigurationKeys.InfrastMode, InfrastMode.Normal);
@@ -804,7 +811,14 @@ public class ConfigConverter
                 ConfigFactory.CurrentConfig.Gui.ConnectSettings.AllowAdbRestart = ConfigurationHelper.GetValue(ConfigurationKeys.AllowAdbRestart, true);
                 ConfigFactory.CurrentConfig.Gui.ConnectSettings.AllowAdbHardRestart = ConfigurationHelper.GetValue(ConfigurationKeys.AllowAdbHardRestart, true);
                 var touch = ConfigurationHelper.GetValue(ConfigurationKeys.TouchMode, "minitouch");
-                if (Enum.TryParse<TouchMode>(touch, true, out var touchMode))
+                if (string.Equals(touch, "MaaFwAdb", StringComparison.OrdinalIgnoreCase))
+                {
+                    ConfigFactory.CurrentConfig.Gui.ConnectSettings.TouchMode =
+                        ConfigFactory.CurrentConfig.Gui.ConnectSettings.Config == ConnectConfig.AVD
+                            ? TouchMode.MaaTouch
+                            : TouchMode.MiniTouch;
+                }
+                else if (Enum.TryParse<TouchMode>(touch, true, out var touchMode) && Enum.IsDefined(touchMode))
                 {
                     ConfigFactory.CurrentConfig.Gui.ConnectSettings.TouchMode = touchMode;
                 }

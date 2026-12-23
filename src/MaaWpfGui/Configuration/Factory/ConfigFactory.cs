@@ -61,7 +61,7 @@ public static class ConfigFactory
 
     public static event ConfigurationUpdateEventHandler? ConfigurationUpdateEvent;
 
-    private static readonly JsonSerializerOptions _options = new() { WriteIndented = true, Converters = { new DiscordWebhookFixConverter(), new GlobalGuiRenameConverter(), new SettingsPageReorgMigrationConverter(), new ToolboxSectionMigrationConverter(), new ThirdPartyMigrationConverter(), new NotificationSettingsMigrationConverter(), new RecruitTaskHoldTagsConverter(), new RoguelikeStartingOpersConverter(), new FaultTolerantRootConverter(), new TolerantEnumConverterFactory() }, Encoder = JavaScriptEncoder.Create(UnicodeRanges.All), DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull, TypeInfoResolver = new DefaultJsonTypeInfoResolver { Modifiers = { JsonPredictSerializationModifier.Modify } } };
+    private static readonly JsonSerializerOptions _options = new() { WriteIndented = true, Converters = { new DiscordWebhookFixConverter(), new GlobalGuiRenameConverter(), new SettingsPageReorgMigrationConverter(), new ToolboxSectionMigrationConverter(), new ThirdPartyMigrationConverter(), new NotificationSettingsMigrationConverter(), new TouchModeMigrationConverter(), new RecruitTaskHoldTagsConverter(), new RoguelikeStartingOpersConverter(), new ResourceStageMigrationConverter(), new FaultTolerantRootConverter(), new TolerantEnumConverterFactory() }, Encoder = JavaScriptEncoder.Create(UnicodeRanges.All), DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull, TypeInfoResolver = new DefaultJsonTypeInfoResolver { Modifiers = { JsonPredictSerializationModifier.Modify } } };
 
     private static readonly List<string> _brokenConfigs = [];
 
@@ -139,6 +139,7 @@ public static class ConfigFactory
                 }
 
                 parsed = new Root();
+                GpuOption.ApplyInitialSelection(parsed.Gui.Performance);
                 parsed.Configurations.Add(parsed.Current, new SpecificConfig());
             }
 
@@ -498,7 +499,13 @@ public static class ConfigFactory
                 return false;
             }
 
-            Root.Configurations[configName] = JsonSerializer.Deserialize<SpecificConfig>(JsonSerializer.Serialize(Root.Configurations[copyFrom], _options), _options) ?? new();
+            var config = JsonSerializer.Deserialize<SpecificConfig>(JsonSerializer.Serialize(Root.Configurations[copyFrom], _options), _options) ?? new();
+            foreach (var task in config.TaskQueue)
+            {
+                task.ClearInstanceRecords();
+            }
+
+            Root.Configurations[configName] = config;
         }
 
         return true;

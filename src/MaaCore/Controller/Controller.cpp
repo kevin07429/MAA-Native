@@ -49,7 +49,7 @@ private:
 
 #include "AdbController.h"
 #include "ControllerAPI.h"
-#include "MaaFwAdbController.h"
+#include "MaaFwController.h"
 #include "MaatouchController.h"
 #include "MinitouchController.h"
 #include "ModAvdController.h"
@@ -93,8 +93,6 @@ std::shared_ptr<asst::ControllerAPI>
             return std::make_shared<MaatouchController>(m_callback, m_inst, platform_type);
         case ControllerType::MacPlayTools:
             return std::make_shared<PlayToolsController>(m_callback, m_inst, platform_type);
-        case ControllerType::MaaFwAdb:
-            return std::make_shared<MaaFwAdbController>(m_callback, m_inst, platform_type);
         case ControllerType::ModAvd:
             return std::make_shared<ModAvdController>(m_callback, m_inst, platform_type);
 #if ASST_WITH_EMULATOR_EXTRAS
@@ -106,6 +104,8 @@ std::shared_ptr<asst::ControllerAPI>
             Log.debug("Use Android");
             return std::make_shared<MaaFwAndroidNativeController>(m_callback, m_inst);
 #endif
+        case ControllerType::MaaFw:
+            return std::make_shared<MaaFwController>(m_callback, m_inst, platform_type);
         default:
             return nullptr;
         }
@@ -526,9 +526,6 @@ void asst::Controller::set_touch_mode(const TouchMode& mode) noexcept
     case TouchMode::MacPlayTools:
         m_controller_type = ControllerType::MacPlayTools;
         break;
-    case TouchMode::MaaFwAdb:
-        m_controller_type = ControllerType::MaaFwAdb;
-        break;
     case TouchMode::ModAvdExtras:
         m_controller_type = ControllerType::ModAvd;
         break;
@@ -542,6 +539,9 @@ void asst::Controller::set_touch_mode(const TouchMode& mode) noexcept
         m_controller_type = ControllerType::MaaFwAndroidNative;
         break;
 #endif
+    case TouchMode::MaaFw:
+        m_controller_type = ControllerType::MaaFw;
+        break;
     default:
         m_controller_type = ControllerType::Minitouch;
     }
