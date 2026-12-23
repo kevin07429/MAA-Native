@@ -309,7 +309,7 @@ jobs:
         with:
           repository: MaaXYZ/MaaFramework
           latest: true
-          fileName: "*linux-${{ matrix.arch }}*.zip"
+          fileName: '*linux-${{ matrix.arch }}*.zip'
           extract: true
           out-file-path: MaaFramework-temp
 

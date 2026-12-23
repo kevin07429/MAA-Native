@@ -83,6 +83,7 @@ jobs:
         id: conflict
         with:
           path: build-native/merge-conflict.json
+          enableCrossOsArchive: true
           key: ${{ steps.pair.outputs.key }}
           lookup-only: true
       - name: Report an unchanged merge blocker
@@ -155,6 +156,7 @@ jobs:
         if: failure() && steps.prepare.outputs.merge_key != '' && hashFiles('build-native/merge-conflict.json') != ''
         with:
           path: build-native/merge-conflict.json
+          enableCrossOsArchive: true
           key: ${{ steps.prepare.outputs.merge_key }}
       - uses: actions/upload-artifact@v7
         if: failure() && hashFiles('build-native/merge-conflict.json') != ''
