@@ -1,6 +1,6 @@
 {
   "merge_mode": "resource_patch_with_program_commits_excluded",
-  "upstream_commit": "35589e102b2b76007a9d5ee5489d03506d442dcb",
+  "upstream_commit": "dc0b67fa1bc2c335023a3363b14d9586f8b417eb",
   "previous_upstream_commit": "626a174b46f8eeea2b5fecc9e12706632f07d001",
   "updated_utc": "2026-11-01T17:58:49+00:00",
   "resource_version": {
@@ -12,7 +12,7 @@
       "pool": "现实之上六百米",
       "time": 1797408000
     },
-    "last_updated": "2026-12-18 13:01:48.000"
+    "last_updated": "2026-12-23 14:43:40.000"
   },
   "resource_files": [
     "resource/global/YoStarEN/resource/tasks/RA/Reclamation3.json",
