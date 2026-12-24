@@ -78,9 +78,34 @@ internal static class NativeCaptureService
         }
     }
 
+    private static void MigrateEnglishFormationText(string resourceDirectory)
+    {
+        string path = Path.Combine(resourceDirectory, "global", "YoStarEN", "resource", "tasks", "tasks.json");
+        if (!File.Exists(path))
+        {
+            return;
+        }
+
+        var tasks = JsonNode.Parse(File.ReadAllText(path));
+        if (tasks is not JsonObject root ||
+            root["BattleQuickFormationSkillPage"] is not JsonObject task ||
+            task["text"] is not JsonValue value ||
+            !value.TryGetValue<string>(out var text))
+        {
+            return;
+        }
+
+        task["text"] = new JsonArray(JsonValue.Create(text));
+        string temporary = path + ".native.tmp";
+        File.WriteAllText(temporary, root.ToJsonString());
+        File.Move(temporary, path, true);
+        _logger.Information("Migrated legacy YoStarEN formation skill OCR text to an array");
+    }
+
     internal static void PrepareResources(string resourceDirectory)
     {
         RestoreStrongholdRegulations(resourceDirectory);
+        MigrateEnglishFormationText(resourceDirectory);
 
         string strategyPath = Path.Combine(resourceDirectory, "roguelike", "BlackFlow", "strategy.json");
         if (File.Exists(strategyPath))

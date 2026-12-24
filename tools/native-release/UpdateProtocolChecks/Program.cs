@@ -104,6 +104,25 @@ var arm = Release(); arm["assets"]![0]!["name"] = asset.Replace("x64", "arm64");
 Check(Resolve(arm) is null, "wrong architecture rejected");
 string fixture = Path.Combine(Path.GetTempPath(), "MAA-Native-UpdateChecks-" + Guid.NewGuid().ToString("N"));
 Directory.CreateDirectory(fixture);
+string englishPath = Path.Combine(fixture, "global", "YoStarEN", "resource", "tasks", "tasks.json");
+var migrateEnglish = assembly.GetType("MaaWpfGui.Services.NativeCaptureService", true)!
+    .GetMethod("MigrateEnglishFormationText", BindingFlags.Static | BindingFlags.NonPublic)!;
+migrateEnglish.Invoke(null, [fixture]);
+Check(!File.Exists(englishPath), "missing English resource remains absent");
+Directory.CreateDirectory(Path.GetDirectoryName(englishPath)!);
+File.WriteAllText(englishPath, """{"BattleQuickFormationSkillPage":{"text":"Custom Skill","roi":[1,2,3,4]},"Other":{"text":"untouched"}}""");
+migrateEnglish.Invoke(null, [fixture]);
+var english = JObject.Parse(File.ReadAllText(englishPath));
+Check(JToken.DeepEquals(english["BattleQuickFormationSkillPage"]!["text"], new JArray("Custom Skill"))
+    && JToken.DeepEquals(english["BattleQuickFormationSkillPage"]!["roi"], new JArray(1,2,3,4))
+    && (string?)english["Other"]!["text"] == "untouched", "only legacy English skill text is wrapped");
+foreach (string value in new[] { """["Skill", "Skills"]""", "null", "42" }) {
+    string unchanged = "{ \"BattleQuickFormationSkillPage\": { \"text\": " + value + " } }";
+    File.WriteAllText(englishPath, unchanged);
+    migrateEnglish.Invoke(null, [fixture]);
+    Check(File.ReadAllText(englishPath) == unchanged, "non-string formation value left unchanged: " + value);
+}
+
 int index = 0;
 string Zip(params (string Name, string Content)[] extras) {
     string path = Path.Combine(fixture, ++index + ".zip");
