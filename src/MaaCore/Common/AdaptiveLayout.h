@@ -7,6 +7,16 @@
 
 namespace asst::adaptive
 {
+inline Rect evaluation_canvas(int width, int height, bool native_resolution)
+{
+    if (!native_resolution || width <= 0 || height <= 0) {
+        return { 0, 0, WindowWidthDefault, WindowHeightDefault };
+    }
+    const double scale =
+        (std::max)(static_cast<double>(WindowWidthDefault) / width, static_cast<double>(WindowHeightDefault) / height);
+    return { 0, 0, static_cast<int>(width * scale), static_cast<int>(height * scale) };
+}
+
 inline Rect capture_canvas(int width, int height, int physical_width, int physical_height)
 {
     if ((std::max)(width, height) == physical_width && (std::min)(width, height) == physical_height &&

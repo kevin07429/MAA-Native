@@ -93,6 +93,12 @@ public partial class App : Application
 
     protected override void OnStartup(StartupEventArgs e)
     {
+        if (OcrCompatTestService.TryHandleHeadlessWorker(e.Args, out int workerExitCode))
+        {
+            Environment.Exit(workerExitCode);
+            return;
+        }
+
         if (WineRuntimeInformation.IsRunningUnderWine && MaaDesktopIntegration.Available)
         {
             // override buintin font map as early as possible

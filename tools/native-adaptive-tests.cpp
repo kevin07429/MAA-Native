@@ -35,6 +35,11 @@ int main()
     require(asst::native_click_target(Rect(0, 719, 1, 1), 1559, 720) == asst::Point(16, 703));
     require(asst::native_click_target(Rect(2000, 100, 30, 30), 1559, 720) == std::nullopt);
     require(asst::native_click_target(Rect(20, 20, 0, 10), 1559, 720) == std::nullopt);
+    using asst::adaptive::evaluation_canvas;
+    require(evaluation_canvas(2772, 1280, true) == Rect(0, 0, 1559, 720));
+    require(evaluation_canvas(1559, 720, true) == Rect(0, 0, 1559, 720));
+    require(evaluation_canvas(2772, 1280, false) == Rect(0, 0, 1280, 720));
+    require(evaluation_canvas(1600, 1200, true) == Rect(0, 0, 1280, 960));
     using asst::adaptive::fixed_rect;
     using asst::adaptive::search_rect;
     require(asst::adaptive::capture_canvas(2772, 1280, 2772, 1280) == Rect(0, 0, 1559, 720));
