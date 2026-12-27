@@ -1,6 +1,6 @@
 {
   "merge_mode": "resource_patch_with_program_commits_excluded",
-  "upstream_commit": "9fcea107782c371d404d27eac976e2d9c2a9f61d",
+  "upstream_commit": "7a094bf91b4e650570cea52ffdf0654a275fa77a",
   "previous_upstream_commit": "626a174b46f8eeea2b5fecc9e12706632f07d001",
   "updated_utc": "2026-11-01T17:58:49+00:00",
   "resource_version": {
@@ -12,7 +12,7 @@
       "pool": "跨年欢庆·中坚",
       "time": 1798056000
     },
-    "last_updated": "2026-12-26 15:16:35.000"
+    "last_updated": "2026-12-27 15:46:46.000"
   },
   "resource_files": [
     "resource/global/YoStarEN/resource/tasks/RA/Reclamation3.json",

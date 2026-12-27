@@ -641,7 +641,7 @@
             ["Pinnacle Insights? Port", "尖端研究成果共享终端"],
             ["Squeaking Sound", "啸叫音响"],
             ["EP14 Mechanics Controller", "十四章机制控制器"],
-            ["Fang the Fire-*Sharpe[ned]?", "历阵锐枪芬"],
+            ["Fang the Fire-*Sharpe[ned]*", "历阵锐枪芬"],
             ["Withered Altar", "枯朽祭坛"],
             ["Wi.'adel", "维什戴尔"],
             ["Civilight Eterna", "魔王"],
@@ -1098,7 +1098,6 @@
             ["GALLUS.*", "GALLUS²"],
             ["Core Energy Base Station", "核心能源基站"],
             ["Equipment Supply Station", "装备供给站"],
-            ["THRM-EX", "Thermal-EX"],
             ["Tool Supply Station", "工具供给站"],
             ["Medicine Supply Station", "药品供给站"],
             ["Supply Vehicle Terminus", "补给车终点站台"],
@@ -1224,7 +1223,8 @@
             ["Aberrant Malcage", "畸变恶笼草"],
             ["Structural Principle", "结构性原理"],
             ["Mechanist", "机械师"],
-            ["Cannot's Safe", "坎诺特保险柜"]
+            ["Cannot's Safe", "坎诺特保险柜"],
+            ["THRM-EX", "Thermal-EX"]
         ]
     },
     "BattleStageNameHotfix": {
