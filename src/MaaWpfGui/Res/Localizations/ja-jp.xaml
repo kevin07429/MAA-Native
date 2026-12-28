@@ -866,6 +866,7 @@ USB デバッグでの接続を推奨します。</system:String>
     <system:String x:Key="Connection.Config.PC">アークナイツ PC クライアント（コミュニティ保守）</system:String>
     <system:String x:Key="Connection.Config.SecondResolution">2番目の決議</system:String>
     <system:String x:Key="Connection.Config.WSA">WSA</system:String>
+    <system:String x:Key="Connection.Config.WSAOld">WSA (旧バージョン)</system:String>
     <system:String x:Key="Connection.Config.XYAZ">MEmu</system:String>
     <system:String x:Key="Connection.ConnectFailed">接続失敗</system:String>
     <system:String x:Key="Connection.Connecting">エミュレータ接続中……</system:String>
@@ -961,8 +962,6 @@ C:\Program Files\Netease\MuMuPlayer を入力してください。
     <system:String x:Key="Connection.SelectItem">項目を選択</system:String>
     <system:String x:Key="Connection.TouchMode">タッチモード</system:String>
     <system:String x:Key="Connection.TouchMode.AdbInput">ADB Input (非推奨)</system:String>
-    <system:String x:Key="Connection.TouchMode.AdbInput.Warning" xml:space="preserve">{key=Connection.TouchMode.Tip}&#10;&#10;それでも ADB Input に切り替えますか？</system:String>
-    <system:String x:Key="Connection.TouchMode.LDPlayerMaaTouch.Confirm" xml:space="preserve">{key=Connection.TouchMode.LDPlayerMaaTouch.Warning}&#10;&#10;それでも MaaTouch に切り替えますか？</system:String>
     <system:String x:Key="Connection.TouchMode.LDPlayerMaaTouch.SwitchToMiniTouch" xml:space="preserve">{key=Connection.TouchMode.LDPlayerMaaTouch.Warning}&#10;&#10;タッチモードを標準の Minitouch に戻しますか？</system:String>
     <system:String x:Key="Connection.TouchMode.LDPlayerMaaTouch.Warning">LDPlayer エミュレータと MaaTouch タッチモードの組み合わせでは、スワイプ操作が異常に遅くなることが知られています（実際のスワイプ時間が設定値を大幅に超過）。スワイプが終了する前に次の操作が実行され、各種異常が発生する可能性があります。</system:String>
     <system:String x:Key="Connection.TouchMode.MaaTouch">MaaTouch (実験機能)</system:String>
@@ -977,10 +976,11 @@ C:\Program Files\Netease\MuMuPlayer を入力してください。
     <system:String x:Key="Connection.UnzipFailed.Message">ファイルの解凍に失敗しました。予期せぬエラーが発生しました。詳細な情報はログをご確認ください。</system:String>
     <system:String x:Key="Connection.WSA.ExtrasEnabled">WSA ウィンドウスクリーンショット強化を有効にする</system:String>
     <system:String x:Key="Connection.WSA.ExtrasEnabled.Tip" xml:space="preserve">ADB スクリーンショットを経由せず、Windows Graphics Capture (FramePool) でゲームウィンドウを直接取得します。Android 11/12L/13/16 の各 WSA に対応しています。
-複数サーバーのクライアントを別ウィンドウで同時起動でき、仮想画面全体へ引き伸ばす必要はありません。</system:String>
+複数サーバーのクライアントを別ウィンドウで同時起動でき、仮想画面全体へ引き伸ばす必要はありません。
+タッチモードで ｢WSA タッチ｣ を選択している場合にのみ有効です。</system:String>
     <system:String x:Key="Connection.WSA.ExtrasInputEnabled">WSA ホスト Win32 入力を有効にする (実験機能)</system:String>
-    <system:String x:Key="Connection.WSA.ExtrasInputEnabled.Tip" xml:space="preserve">チェックを入れて ｢WSA タッチ｣ を選択すると、WSA ウィンドウへ直接 Win32 入力を送信します。
-オフの場合は MaaTouch を使用し、WSA フリーフォームウィンドウの座標へ自動変換します。</system:String>
+    <system:String x:Key="Connection.WSA.ExtrasInputEnabled.Tip" xml:space="preserve">｢WSA タッチ｣ で MaaTouch / minitouch が利用できない場合のみ使われるシングルタッチのフォールバックです。
+PC 版と同様の AnchoredTouch 合成タッチ注入（Win10 1809+、カーソル非占有・ウィンドウ非移動、利用不可時は PostMessage へフォールバック）を使用します。通常は専用の MaaTouch-WSA-extra でマルチディスプレイのフリーフォーム座標を自動変換します。</system:String>
     <system:String x:Key="Connection.WSA.WindowName">WSA ウィンドウタイトル (任意)</system:String>
     <system:String x:Key="Connection.WSA.WindowName.Placeholder">空欄でパッケージ名 / AUMID から自動一致</system:String>
     <system:String x:Key="Connection.WSA.WindowName.Tip" xml:space="preserve">通常は空欄のままで問題ありません。選択中のクライアントのパッケージ名から自動で WSA ウィンドウを特定します。
@@ -2770,6 +2770,8 @@ MAA のメインウィンドウにもパッケージをドロップして更新�
     <system:String x:Key="Toolbox.TutorialChallenge.Shop.Item.Gaze.Name">凝視</system:String>
     <system:String x:Key="Toolbox.TutorialChallenge.Shop.Item.PallasGaze.Desc">動く背景。抽象化されたパラスの大きな顔と青緑の瞳がマウスを追いかけます。</system:String>
     <system:String x:Key="Toolbox.TutorialChallenge.Shop.Item.PallasGaze.Name">パラスの凝視</system:String>
+    <system:String x:Key="Toolbox.TutorialChallenge.Shop.Item.PigGaze.Desc">動く背景。つぶらな黒い瞳がマウスの動きを追いかけます。</system:String>
+    <system:String x:Key="Toolbox.TutorialChallenge.Shop.Item.PigGaze.Name">グループの仲間</system:String>
     <system:String x:Key="Toolbox.TutorialChallenge.Shop.Kind.InteractiveBackground.Hint">｢{key=Settings.Background}｣ からいつでも切り替えられます</system:String>
     <system:String x:Key="Toolbox.TutorialChallenge.Shop.Owned">所持済み</system:String>
     <system:String x:Key="Toolbox.TutorialChallenge.Shop.PurchasedNotice">｢{0}｣ を交換しました</system:String>
@@ -2852,11 +2854,11 @@ MAA のメインウィンドウにもパッケージをドロップして更新�
 リスク: MAA をドライブ直下、デスクトップ、ダウンロードフォルダー、または他のプログラムや個人ファイルと同じ階層に展開している場合、それらの同階層エントリも削除または移動される可能性があります。
 
 推奨構成: たとえば次のように、MAA 専用のフォルダーに配置してください。
-D:\
-`-- MAA\
+D:\\
+`-- MAA\\
     |-- MAA.exe
-    |-- config\
-    `-- data\
+    |-- config\\
+    `-- data\\
 
 続行する前に、インストールディレクトリ全体を手動でバックアップしてください。特に MAA 以外で同じ階層に置いてあるファイルに注意してください。
 現在のインストール先: {0}
